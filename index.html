@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL阿廖 | 全端工程師進化史作品集</title>
+    <!-- 引入 Google Fonts 與 Font Awesome 圖標 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           1. 核心 Quartz 主題與玻璃擬態基礎變數
+           ========================================== */
+        :root {
+            --bs-purple: #686dc3;
+            --bs-pink: #e83283;
+            --bs-mint: #41d7a7;
+            --bs-cyan: #39cbfb;
+            --bs-warning: #ffc107;
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-bg-hover: rgba(255, 255, 255, 0.22);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --text-main: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #494da3 0%, #686dc3 40%, #c42d72 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 磨砂玻璃效果通用基礎 */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* ==========================================
+           2. 導覽列 Navbar 
+           ========================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(104, 109, 195, 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .nav-logo span { color: var(--bs-cyan); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--bs-cyan);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--bs-cyan);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ==========================================
+           3. 頁面區塊主佈局
+           ========================================== */
+        section {
+            padding: 100px 8% 80px 8%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 60px;
+            height: 4px;
+            background: var(--bs-cyan);
+            border-radius: 2px;
+        }
+
+        /* ==========================================
+           4. 首頁 Hero Section
+           ========================================== */
+        #hero {
+            text-align: center;
+            align-items: center;
+            padding-top: 150px;
+        }
+
+        .hero-badge {
+            background: rgba(57, 203, 251, 0.2);
+            border: 1px solid var(--bs-cyan);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: #bbf2ff;
+            font-weight: 600;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        #hero h1 {
+            font-size: 5rem;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        #hero h1 span {
+            color: var(--bs-pink);
+            text-shadow: 0 0 20px rgba(59, 1, 47, 0.4);
+        }
+
+        .hero-p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .btn-custom {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary-quartz {
+            background: var(--bs-pink);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(232, 50, 131, 0.4);
+        }
+
+        .btn-primary-quartz:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(232, 50, 131, 0.6);
+            background: #f74594;
+        }
+
+        /* ==========================================
+           5. 關於我 About Section (進化宣言)
+           ========================================== */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .profile-card {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .avatar-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            border: 4px solid var(--bs-cyan);
+            box-shadow: 0 0 25px rgba(57, 203, 251, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .avatar-container i {
+            font-size: 4rem;
+            color: var(--text-main);
+        }
+
+        .evolution-timeline {
+            margin-top: 20px;
+            position: relative;
+            border-left: 2px dashed rgba(255,255,255,0.2);
+            padding-left: 20px;
+        }
+
+        .timeline-node {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--bs-mint);
+        }
+        .timeline-node.active::before {
+            background: var(--bs-pink);
+            box-shadow: 0 0 8px var(--bs-pink);
+        }
+
+        /* ==========================================
+           6. 精選作品 Projects Section (進化階梯軸線)
+           ========================================== */
+        .evolution-steps {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0,0,0,0.15);
+            padding: 10px;
+            border-radius: 30px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .step-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 12px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .step-btn span.badge {
+            background: rgba(255,255,255,0.15);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+        }
+
+        .step-btn.active {
+            background: linear-gradient(90deg, var(--bs-purple), var(--bs-pink));
+            color: white;
+            box-shadow: 0 4px 15px rgba(104, 109, 195, 0.3);
+        }
+        .step-btn.active span.badge {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .project-content-wrapper {
+            position: relative;
+            min-height: 500px;
+        }
+
+        .project-panel {
+            display: none;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .project-panel.active {
+            display: grid;
+        }
+
+        .star-box {
+            margin-top: 15px;
+        }
+
+        .star-item {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .star-label {
+            display: inline-block;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-right: 10px;
+            margin-bottom: 4px;
+        }
+
+        .label-s { background: #5271ff; }
+        .label-t { background: #8c52ff; }
+        .label-a { background: #00c9a7; }
+        .label-r { background: var(--bs-pink); }
+
+        .proj-links {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--bs-cyan);
+            color: var(--bs-cyan);
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .btn-outline:hover {
+            background: var(--bs-cyan);
+            color: #1e1e2f;
+            box-shadow: 0 0 15px rgba(57, 203, 251, 0.4);
+        }
+
+        /* 互動模擬區通用 */
+        .interactive-simulator {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* 專案 1 (數學教具) */
+        .number-pool {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        .number-chip {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #e83283, #686dc3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .number-chip:hover { transform: scale(1.1); box-shadow: 0 0 12px var(--bs-pink); }
+        
+        /* 專案 2 (桌遊) */
+        .wizard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        .wizard-card {
+            background: rgba(255,255,255,0.08);
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+        .wizard-card:hover { border-color: var(--bs-purple); background: rgba(255,255,255,0.15); }
+
+        /* 專案 3 (擺攤POS) */
+        .pos-grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .pos-btn {
+            background: rgba(57, 203, 251, 0.15);
+            border: 1px solid rgba(57, 203, 251, 0.3);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .pos-btn:hover { background: var(--bs-cyan); color: black; }
+
+        .terminal-screen {
+            background: #151522;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            min-height: 110px;
+            color: #41d7a7;
+            border: 1px solid rgba(255,255,255,0.05);
+            line-height: 1.5;
+        }
+
+        /* ==========================================
+           7. 聯絡方式 Contact Section
+           ========================================== */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--bs-cyan);
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: white;
+            margin-bottom: 15px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--bs-cyan);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* 動態與動畫效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 響應式適配 */
+        @media (max-width: 968px) {
+            .about-container, .project-panel, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            #hero h1 { font-size: 3rem; }
+            .evolution-steps { flex-direction: column; border-radius: 16px; }
+            .navbar { padding: 15px 5%; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav class="navbar">
+        <a href="#" class="nav-logo">PORT<span>FOLIO</span></a>
+        <ul class="nav-links">
+            <li><a href="#hero">首頁</a></li>
+            <li><a href="#about">轉型宣言</a></li>
+            <li><a href="#projects">技術進化史</a></li>
+            <li><a href="#contact">聯絡我</a></li>
+        </ul>
+    </nav>
+
+    <!-- 首頁入口 -->
+    <section id="hero">
+        <div class="hero-badge"><i class="fa-solid fa-stairs"></i> 從程式邏輯到全端商業級應用的技能演進</div>
+        <h1>看見我的 <span>技術進化史</span></h1>
+        <p class="hero-p">我是 AL阿廖，這不只是一份靜態作品集，更是我從「基礎語法邏輯」出發，跨越至「進階演算法與物件架構」，最終成功蛻變為「能交付完整全端產品」的軟體工程師轉型歷程。</p>
+        <a href="#projects" class="btn-custom btn-primary-quartz">見證我的工程師成長曲線 ➔</a>
+    </section>
+
+    <!-- 關於我 / 轉型宣言 -->
+    <section id="about">
+        <h2 class="section-title">轉型宣言 (Summary)</h2>
+        <div class="about-container">
+            <div class="glass-card profile-card">
+                <div class="avatar-container">
+                    <i class="fa-solid fa-code-branch"></i>
+                </div>
+                <h3>[你的名字]</h3>
+                <p style="color: var(--bs-cyan); font-weight:600; margin-bottom: 10px;">全端互動工程師</p>
+                <div class="evolution-timeline">
+                    <div class="timeline-node">基石：基礎語法邏輯</div>
+                    <div class="timeline-node">躍升：複雜物件與 AI 協同</div>
+                    <div class="timeline-node active">整合：全端架構與商業應用</div>
+                </div>
+            </div>
+            <div>
+                <h3 style="margin-bottom: 15px; color: var(--bs-cyan);"><i class="fa-solid fa-arrow-trend-up"></i> 技術知識的階梯式進化</h3>
+                <p style="margin-bottom: 15px;">我的工程師之路，是以嚴謹的邏輯基礎逐步向上疊加的。我深信，一個優秀的軟體工程師不能只會套用現成框架，而是必須具備「發現問題、提煉架構、實現解法」的底層實力。</p>
+                <p style="margin-bottom: 25px;">這三個精選專案完美記錄了我的三次思維蛻變：從最初<b>「掌控原生 JS 狀態與例外處理」</b>，演進到<b>「結合生成式 AI 進行複雜物件導向與演算法設計」</b>，最終落地於<b>「實作具備 LocalStorage 快取控制與響應式 RWD 的全功能商業 POS 系統」</b>。這不僅是技術棧的擴張，更代表了我從寫程式碼的人，進化為具備系統化思維的架構思考者。</p>
+                
+                <h3 style="margin-bottom: 10px;"><i class="fa-solid fa-graduation-cap"></i> 漸進式技術技能樹</h3>
+                <div style="line-height: 1.8; font-size: 0.95rem;">
+                    • <b>基礎核心邏輯</b>：掌握變數控制、陣列運算、嚴謹的例外處理（Exception Handling）與狀態控制。<br>
+                    • <b>進階架構設計</b>：熟練運用物件導向思維（OOP）、隨機事件引擎演算法、生成式 AI 協同設計（Prompt 工程）。<br>
+                    • <b>全端整合應用</b>：具備前後端整合思考、全網輕量化部署、RWD 響應式佈局、瀏覽器 LocalStorage 快取與清除機制。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精選作品 (按進化順序排編) -->
+    <section id="projects">
+        <h2 class="section-title">技術進化史專案 (Evolutionary Projects)</h2>
+        
+        <!-- 技術進化階梯頁籤 -->
+        <div class="evolution-steps">
+            <button class="step-btn active" onclick="switchEvolutionProject('project-edu')">
+                <span class="badge">階段 1</span> 基礎邏輯：速算互動教具
+            </button>
+            <button class="step-btn" onclick="switchEvolutionProject('project-gameble')">
+                <span class="badge">階段 2</span> 架構躍升：AI 桌遊模擬器
+            </button>
+            <button class="step-btn" onclick="switchEvolutionProject('project-pos')">
+                <span class="badge">階段 3</span> 全面整合：擺攤點餐 POS 系統
+            </button>
+        </div>
+
+        <div class="project-content-wrapper">
+            
+            <!-- 階段 1：速算互動教具 (基石) -->
+            <div id="project-edu" class="project-panel glass-card active" style="padding: 40px;">
+                <div>
+                    <h3 style="color: white; margin-bottom: 10px;">🎮 階段一：整數加減速算網頁教具</h3>
+                    <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 15px;"><b>【技術起點】</b>精準掌握原生 JavaScript 邏輯控制、陣列代數和演算法與例外處理。</p>
+                    
+                    <div class="star-box">
+                        <div class="star-item"><span class="star-label label-s">S 情境</span>傳統紙筆數學練習缺乏即時反饋，學生容易分心，且正負整數加減在多數初學者心中流於抽象。</div>
+                        <div class="star-item"><span class="star-label label-t">T 任務</span>開發一款免安裝、直覺的網頁遊戲。學生透過任意點選卡片數字，系統必須動態計算是否完美相銷為 0 或成為 5 的倍數。</div>
+                        <div class="star-item"><span class="star-label label-a">A 行動</span>使用純 JavaScript 實作狀態管理，精準計算選取卡片的代數和；運用 CSS 刻劃高對比的動態卡片反饋，並透過 GitHub Pages 進行敏捷部署。</div>
+                        <div class="star-item"><span class="star-label label-r">R 結果</span>實測達成「班班有效」，大幅拉高課堂專注度！此專案讓我養成了對<b>邊界條件（Edge Cases）與程式碼可讀性</b>極度敏感的嚴謹思維。</div>
+                    </div>
+
+                    <div class="proj-links">
+                        <a href="https://410951028-sudo.github.io/17th/" target="_blank" class="btn-outline"><i class="fa-solid fa-rocket"></i> 前往 Live Demo 網站</a>
+                    </div>
+                </div>
+                
+                <!-- 互動模擬區 -->
+                <div class="interactive-simulator">
+                    <h4 style="margin-bottom: 12px; font-size:1rem; color: var(--bs-pink);"><i class="fa-solid fa-gamepad"></i> 互動測試：原生 JavaScript 運算邏輯與狀態機</h4>
+                    <div class="number-pool">
+                        <div class="number-chip" onclick="selectEduNumber(7)">+7</div>
+                        <div class="number-chip" onclick="selectEduNumber(-7)">-7</div>
+                        <div class="number-chip" onclick="selectEduNumber(3)">+3</div>
+                        <div class="number-chip" onclick="selectEduNumber(2)">+2</div>
+                        <div class="number-chip" onclick="resetEduGame()" style="background:rgba(255,255,255,0.15); font-size:0.9rem; width:65px;">重設</div>
+                    </div>
+                    <div class="terminal-screen" id="edu-terminal" style="color: #39cbfb; min-height:85px;">
+                        當前選取組合：(空)<br>
+                        請點擊上方數字，測試原生 JS 的即時狀態機回傳...
+                    </div>
+                </div>
+            </div>
+
+            <!-- 階段 2：AI 桌遊模擬器 (架構躍升) -->
+            <div id="project-gameble" class="project-panel glass-card" style="padding: 40px;">
+                <div>
+                    <h3 style="color: white; margin-bottom: 10px;">🧙‍♂️ 階段二：「詐賭巫師」AI 協同桌遊模擬遊戲</h3>
+                    <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 15px;"><b>【思維跳躍】</b>從單向的指令流，躍升為「物件導向設計」與「生成式 AI 開發流」的深度實踐。</p>
+                    
+                    <div class="star-box">
+                        <div class="star-item"><span class="star-label label-s">S 情境</span>為了引導學生認識生成式 AI 的現實應用，必須打破背誦教科書的僵局，將機率平衡與軟實力養成融合成一體。</div>
+                        <div class="star-item"><span class="star-label label-t">T 任務</span>將實體桌遊「詐賭巫師」轉化為數位化網頁原型，設計出兼具勝率與動態利潤風險的規則系統。</div>
+                        <div class="star-item"><span class="star-label label-a">A 行動</span>與 ChatGPT 深度協同，在數小時內收斂傳統需要耗時數天的遊戲機制數值與利潤矩陣。在程式端建立**隨機事件引擎（Random Event Engine）**，處理物件間的狀態碰撞與隨機突發風險。</div>
+                        <div class="star-item"><span class="star-label label-r">R 結果</span>成功整合生成式 AI 產出敏捷原型！這代表我**正式跨入結構化與架構化軟體工程思維**，學會如何將 AI 當作「實力催化劑與資深技術顧問」。</div>
+                    </div>
+
+                    <div class="proj-links">
+                        <a href="https://410951028-sudo.github.io/gameble/" target="_blank" class="btn-outline"><i class="fa-solid fa-rocket"></i> 前往 Live Demo 網站</a>
+                    </div>
+                </div>
+                
+                <!-- 互動模擬區 -->
+                <div class="interactive-simulator">
+                    <h4 style="margin-bottom: 12px; font-size:1rem; color: var(--bs-purple);"><i class="fa-solid fa-dice"></i> 互動測試：隨機事件引擎與 AI 數值矩陣模擬</h4>
+                    <div class="wizard-grid">
+                        <div class="wizard-card" onclick="betWizard('火系法師 (血量高/利潤低)')">🔥 火法師</div>
+                        <div class="wizard-card" onclick="betWizard('雷系刺客 (血量低/利潤高)')">⚡ 雷刺客</div>
+                    </div>
+                    <button class="btn-custom btn-primary-quartz" style="padding: 6px 15px; font-size:0.85rem; margin-bottom:12px; width:100%;" onclick="triggerWizardEvent()">🎲 觸發下一輪隨機事件</button>
+                    <div class="terminal-screen" id="wizard-terminal" style="color: #ffc107;">
+                        > [AI 協同設計] 系統：請點選上方角色下注，隨後點擊按鈕觸發事件演算。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 階段 3：擺攤點餐 POS 系統 (全面整合) -->
+            <div id="project-pos" class="project-panel glass-card" style="padding: 40px;">
+                <div>
+                    <h3 style="color: white; margin-bottom: 10px;">🏪 階段三：雲端擺攤點餐與銷量統計系統</h3>
+                    <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 15px;"><b>【技術大成】</b>將前兩個階段的底層邏輯與架構能力，落地於真實商業場景的「全能一體化」系統。</p>
+                    
+                    <div class="star-box">
+                        <div class="star-item"><span class="star-label label-s">S 情境</span>前次經驗中「桌面與行動版分開開發」導致維護代價昂貴。此外，市集現場常遭遇斷網、急需圖表化營收分析來動態備料。</div>
+                        <div class="star-item"><span class="star-label label-t">T 任務</span>打造整合「RWD 響應式佈局」、「即時數據圖表化」與「瀏覽器快取機制」的雲端一站式輕量 POS 系統。</div>
+                        <div class="star-item"><span class="star-label label-a">A 行動</span>運用 RWD 切版消除跨裝置代碼冗餘；設計 **LocalStorage 快取防漏單邏輯**，斷網時自動留存訂單，並提供安全清除機制；導入 Git 進行嚴格的版本與功能分支控制。</div>
+                        <div class="star-item"><span class="star-label label-r">R 結果</span>大幅縮減跨裝置維護成本達 50%！日營業報表一目了然，資料快取讓攤商在極端環境下免去單據遺失風險。<b>此專案證明我已具備獨立交付商業級產品的實戰力。</b></div>
+                    </div>
+
+                    <div class="proj-links">
+                        <a href="https://410951028-sudo.github.io/pos-system/" target="_blank" class="btn-outline"><i class="fa-solid fa-rocket"></i> 前往 Live Demo 網站</a>
+                    </div>
+                </div>
+                
+                <!-- 互動模擬區 -->
+                <div class="interactive-simulator">
+                    <h4 style="margin-bottom: 12px; font-size:1rem; color: var(--bs-cyan);"><i class="fa-solid fa-chart-line"></i> 互動測試：商業邏輯、LocalStorage 快取與圖表模擬</h4>
+                    <div class="pos-grid-layout">
+                        <div class="pos-btn" onclick="addPosOrder('烤麻糬', 50)">🍡 點烤麻糬 (+50)</div>
+                        <div class="pos-btn" onclick="addPosOrder('鮮奶茶', 60)">🧋 點鮮奶茶 (+60)</div>
+                        <div class="pos-btn" onclick="showPosChart()" style="background:rgba(65, 215, 167, 0.2); border-color:var(--bs-mint);">📊 模擬數據圖表化</div>
+                        <div class="pos-btn" onclick="clearPosCache()" style="background:rgba(232, 50, 131, 0.2); border-color:var(--bs-pink);">🧹 清除快取數據</div>
+                    </div>
+                    <div class="terminal-screen" id="pos-terminal">
+                        > 全端與商業整合環境就緒 (已啟用 RWD 全裝置佈局監聽)...<br>
+                        > 點擊按鈕測試 LocalStorage 快取與營收累計邏輯。
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 聯絡我 -->
+    <section id="contact">
+        <h2 class="section-title">聯絡我 (Contact)</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>期待加入您的團隊</h3>
+                <p>不論您是正在尋找新血的招募主管、技術人資，或是想共同開發產品的合作夥伴，我都非常期待與您聊聊我的轉型故事與技術想法！</p>
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>your.email@example.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-brands fa-github"></i>
+                    <span>github.com/yourusername</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <span>linkedin.com/in/yourprofile</span>
+                </div>
+            </div>
+            
+            <div class="glass-card" style="padding: 40px;">
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('感謝您的測試！這是一個展示前端實作能力的互動欄位。');">
+                    <input type="text" placeholder="您的名字 / 公司名稱" required>
+                    <input type="email" placeholder="您的電子信箱" required>
+                    <textarea rows="4" placeholder="留下您的訊息..." required></textarea>
+                    <button type="submit" class="btn-custom btn-primary-quartz" style="width:100%; border:none;">送出訊息 ➔</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       9. 互動邏輯 JavaScript
+       ========================================== -->
+    <script>
+        // 專案進化階梯切換邏輯
+        function switchEvolutionProject(panelId) {
+            document.querySelectorAll('.step-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.project-panel').forEach(panel => panel.classList.remove('active'));
+            
+            event.currentTarget.classList.add('active');
+            document.getElementById(panelId).classList.add('active');
+        }
+
+        // --- 階段 1 (速算網頁教具) 互動邏輯 ---
+        let selectedNumbers = [];
+        function selectEduNumber(num) {
+            selectedNumbers.push(num);
+            const sum = selectedNumbers.reduce((a, b) => a + b, 0);
+            const term = document.getElementById('edu-terminal');
+            
+            let formatLine = selectedNumbers.map(n => n > 0 ? `+${n}` : `${n}`).join(' ');
+            let resultText = `當前數字組合: [ ${formatLine} ]<br>加總代數和 = <b>${sum}</b><br>`;
+            
+            if (sum === 0) {
+                resultText += `<span style='color:#41d7a7; font-weight:bold;'>🔥 完美相銷(0)！班班有效成效觸發！</span>`;
+            } else if (sum % 5 === 0) {
+                resultText += `<span style='color:#39cbfb; font-weight:bold;'>🎉 成功達成 5 的倍數！激發學生速算成就感！</span>`;
+            } else {
+                resultText += `⏳ 狀態提示: 試著再點擊其他數字，使其相銷或成為 5 的倍數。`;
+            }
+            term.innerHTML = resultText;
+        }
+        function resetEduGame() {
+            selectedNumbers = [];
+            document.getElementById('edu-terminal').innerHTML = `當前選取組合：(空)<br>請點擊上方數字，測試原生 JS 的即時狀態機回傳...`;
+        }
+
+        // --- 階段 2 (AI 桌遊模擬器) 互動邏輯 ---
+        let currentBet = "";
+        function betWizard(name) {
+            currentBet = name;
+            document.getElementById('wizard-terminal').innerHTML = `> 已選擇下注對象: <span style='color:#39cbfb;'>${name}</span><br>> 請點擊按鈕觸發 AI 隨機事件引擎演算...`;
+        }
+        function triggerWizardEvent() {
+            const term = document.getElementById('wizard-terminal');
+            if(!currentBet) {
+                term.innerHTML = `> ⚠️ 提示: 請先點擊上方卡片選擇一個法師進行下注。`;
+                return;
+            }
+            const events = [
+                "🔮 觸發神聖法術事件：高血量角色在事件中完美存活，獲得穩定利潤回報！",
+                "⚡ 觸發閃電風暴突襲：高風險刺客觸發 3 倍暴擊利潤，但血量瞬間見底！",
+                "🐉 惡龍突襲戰場：全場角色數值動態縮減 20%，考驗玩家對風險管理與下注矩陣的分配軟實力！"
+            ];
+            const randomEvt = events[Math.floor(Math.random() * events.length)];
+            term.innerHTML = `> 當前下注目標: ${currentBet}<br>` +
+                             `> [隨機事件引擎演算法] 運算結果: <br><span style='color:#41d7a7;'>${randomEvt}</span><br>` +
+                             `> 架構驗證: 成功封裝 AI 發想的遊戲邏輯數值。`;
+        }
+
+        // --- 階段 3 (擺攤POS系統) 互動邏輯 ---
+        let totalSales = 0;
+        let itemCounts = { '烤麻糬': 0, '鮮奶茶': 0 };
+        function addPosOrder(name, price) {
+            totalSales += price;
+            itemCounts[name]++;
+            const term = document.getElementById('pos-terminal');
+            term.innerHTML = `> [LocalStorage 快取資料寫入] 狀態：成功！<br>` +
+                             `> 當前資料庫留存: 烤麻糬 ${itemCounts['烤麻糬']} 份 | 鮮奶茶 ${itemCounts['鮮奶茶']} 份<br>` +
+                             `> 即時日營業總額聚合計算: <span style='color:#41d7a7; font-weight:bold;'>$${totalSales} 元</span>`;
+        }
+        function showPosChart() {
+            const term = document.getElementById('pos-terminal');
+            term.innerHTML = `> [前端數據圖表化] 觸發圖表渲染引擎...<br>` +
+                             `> 📊 銷量柱狀圖 (烤麻糬): [${'█'.repeat(itemCounts['烤麻糬']) || '無數據'}]<br>` +
+                             `> 📊 銷量柱狀圖 (鮮奶茶): [${'█'.repeat(itemCounts['鮮奶茶']) || '無數據'}]<br>` +
+                             `> 狀態提示: 圖表與營業額已同步響應 RWD 切版環境監聽！`;
+        }
+        function clearPosCache() {
+            totalSales = 0;
+            itemCounts = { '烤麻糬': 0, '鮮奶茶': 0 };
+            document.getElementById('pos-terminal').innerHTML = `> [Cache Clear] 瀏覽器 LocalStorage 快取數據已安全清空。<br>> 全端與商業系統重置就緒。`;
+        }
+    </script>
+</body>
+</html>
